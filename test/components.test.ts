@@ -59,7 +59,7 @@ describe('<CrosslyCatalog>', () => {
   });
 
   it('takes pk and api from the plugin', async () => {
-    const fetch = mockFetch(() => ({ body: { data: [] } }));
+    const fetch = mockFetch(() => ({ body: { data: [LISTING] } }));
     const wrapper = track(
       mount(CrosslyCatalog, {
         global: { plugins: [[CrosslyPlugin, { pk: PK, api: API }]] },
@@ -93,6 +93,16 @@ describe('<CrosslyCatalog>', () => {
     expect(wrapper.emitted('error')![0]![0]).toEqual({ message: 'A valid Crossly publishable key is required.' });
     expect(wrapper.emitted('loaded')).toBeUndefined();
   });
+});
+
+it('does not emit loaded for an empty catalog (the element shows its own empty state)', async () => {
+  const fetch = mockFetch(() => ({ body: { data: [] } }));
+  const wrapper = track(mount(CrosslyCatalog, { props: { pk: PK, api: API }, attachTo: document.body }));
+  await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+  await vi.waitFor(() =>
+    expect(document.querySelector('crossly-catalog')!.shadowRoot!.textContent).toContain('Nothing listed right now.'),
+  );
+  expect(wrapper.emitted('loaded')).toBeUndefined();
 });
 
 describe('<CrosslyBuyButton>', () => {
