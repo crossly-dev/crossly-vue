@@ -1,0 +1,69 @@
+{
+  "name": "@crossly/vue",
+  "version": "0.1.0",
+  "description": "Vue 3 components for the Crossly embeddable storefront: catalog grid, buy button, Vault Markets index and mark. Typed props and emits, SSR-safe.",
+  "license": "MIT",
+  "author": "Crossly",
+  "homepage": "https://github.com/crossly-dev/crossly-vue#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crossly-dev/crossly-vue.git"
+  },
+  "bugs": {
+    "url": "https://github.com/crossly-dev/crossly-vue/issues"
+  },
+  "keywords": [
+    "crossly",
+    "vue",
+    "vue3",
+    "storefront",
+    "embed",
+    "catalog",
+    "checkout",
+    "web-components",
+    "ecommerce"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@crossly/embed": "^0.1.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.0"
+  },
+  "devDependencies": {
+    "@vue/test-utils": "^2.4.6",
+    "jsdom": "^27.0.0",
+    "typescript": "~6.0.2",
+    "vitest": "^5.1.0",
+    "vue": "^3.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
