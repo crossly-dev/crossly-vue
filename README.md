@@ -244,6 +244,9 @@ already defined.
 
 ## Links
 
+- [Create a free Crossly account](https://crossly.net/register)
+- [Embeds API reference](https://crossly.net/docs/ref-embeds)
+- [All Crossly developer tools](https://github.com/crossly-dev)
 - Crossly docs: https://crossly.net/docs
 - The elements: https://github.com/crossly-dev/crossly-embed
 - Nuxt: https://github.com/crossly-dev/crossly-nuxt
