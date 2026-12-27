@@ -1,27 +1,26 @@
-# @crossly/vue
+<p align="center">
+  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
+</p>
+<h1 align="center">@crossly/vue</h1>
+<p align="center">Vue 3 components for the Crossly embeddable storefront: catalog, buy button and Vault Markets widgets for your reselling inventory.</p>
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/official-sdk.svg" alt="Official Crossly SDK" height="28"></a><br>
+  <a href="https://www.npmjs.com/package/@crossly/vue"><img src="https://img.shields.io/npm/v/@crossly/vue" alt="npm"></a>
+  <a href="https://www.npmjs.com/package/@crossly/vue"><img src="https://img.shields.io/npm/dm/@crossly/vue" alt="npm downloads"></a>
+  <a href="https://github.com/crossly-dev/crossly-vue/actions/workflows/ci.yml"><img src="https://github.com/crossly-dev/crossly-vue/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/crossly-dev/crossly-vue#compatibility"><img src="https://img.shields.io/badge/vue-3.3%2B-42b883" alt="Vue 3"></a>
+  <a href="https://github.com/crossly-dev/crossly-vue/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-vue" alt="License"></a>
+</p>
+<p align="center">
+  <a href="https://crossly.net/docs">Docs</a> ·
+  <a href="https://crossly.net/docs/ref-embeds">Guide</a> ·
+  <a href="https://crossly.net/register">Free account</a> ·
+  <a href="https://github.com/crossly-dev">All Crossly repos</a>
+</p>
 
-[![npm](https://img.shields.io/npm/v/@crossly/vue?color=10b981&label=npm)](https://www.npmjs.com/package/@crossly/vue)
-[![CI](https://github.com/crossly-dev/crossly-vue/actions/workflows/ci.yml/badge.svg)](https://github.com/crossly-dev/crossly-vue/actions/workflows/ci.yml)
-[![Vue 3](https://img.shields.io/badge/vue-3.3%2B-42b883)](#compatibility)
-[![types](https://img.shields.io/npm/types/@crossly/vue)](./src/components.ts)
-[![license](https://img.shields.io/github/license/crossly-dev/crossly-vue)](./LICENSE)
+## Quick start
 
-Vue 3 components for the [Crossly](https://crossly.net) embeddable storefront. Put your Crossly listings, a buy
-button and Vault Markets price widgets on your own Vue site, with typed props and typed emits.
-
-They wrap the custom elements from [`@crossly/embed`](https://github.com/crossly-dev/crossly-embed)
-(`<crossly-catalog>`, `<crossly-buy-button>`, `<crossly-index>`, `<crossly-mark>`). Every prop, event and
-default below comes from that package's source.
-
-- **SSR-safe.** Nothing touches `window` at import. The elements are registered in `onMounted`.
-- **One request per mount.** Attributes are on the element before it's inserted, so it doesn't fetch twice.
-- **No payments on your page.** The buy button sends the buyer to a Crossly-hosted checkout.
-- **Public key only.** Uses a publishable key (`crossly_pk_live_…`). It is built to sit in page source.
-
-> Using Nuxt? [`@crossly/nuxt`](https://github.com/crossly-dev/crossly-nuxt) registers these components and reads
-> the key from runtime config.
-
-## Install
+### Install
 
 ```bash
 npm install @crossly/vue
@@ -31,7 +30,7 @@ npm install @crossly/vue
 `vue` (3.3+) is a peer dependency. `@crossly/embed` is installed with this package (see
 [Why `@crossly/embed` is a dependency](#why-crosslyembed-is-a-dependency)).
 
-## Quick start
+### Use it
 
 Mint a publishable key in **Crossly → Settings → Embeds**.
 
@@ -69,7 +68,24 @@ You can also skip the plugin and import the components where you use them:
 `import { CrosslyCatalog } from '@crossly/vue'`, then pass `pk` as a prop or call `provideCrossly({ pk })` in a
 parent's `setup`.
 
-A full Vite app is in [`examples/vite`](./examples/vite).
+A full Vite app is in [`examples/vite`](https://github.com/crossly-dev/crossly-vue/tree/main/examples/vite).
+
+## Overview
+
+Vue 3 components for the [Crossly](https://crossly.net) embeddable storefront. Put your Crossly listings, a buy
+button and Vault Markets price widgets on your own Vue site, with typed props and typed emits.
+
+They wrap the custom elements from [`@crossly/embed`](https://github.com/crossly-dev/crossly-embed)
+(`<crossly-catalog>`, `<crossly-buy-button>`, `<crossly-index>`, `<crossly-mark>`). Every prop, event and
+default below comes from that package's source.
+
+- **SSR-safe.** Nothing touches `window` at import. The elements are registered in `onMounted`.
+- **One request per mount.** Attributes are on the element before it's inserted, so it doesn't fetch twice.
+- **No payments on your page.** The buy button sends the buyer to a Crossly-hosted checkout.
+- **Public key only.** Uses a publishable key (`crossly_pk_live_…`). It is built to sit in page source.
+
+> Using Nuxt? [`@crossly/nuxt`](https://github.com/crossly-dev/crossly-nuxt) registers these components and reads
+> the key from runtime config.
 
 ## Do I need `compilerOptions.isCustomElement`?
 
@@ -259,4 +275,14 @@ already defined.
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](https://github.com/crossly-dev/crossly-vue/blob/main/LICENSE)
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
+</p>
