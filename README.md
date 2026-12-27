@@ -32,7 +32,7 @@ npm install @crossly/vue
 
 ### Use it
 
-Mint a publishable key in **Crossly → Settings → Embeds**.
+Mint a publishable key in **Crossly → Settings → API & developers → Embed keys**.
 
 ```ts
 // main.ts
@@ -240,7 +240,7 @@ These come from `@crossly/embed` 0.1.0 and the live API. The wrapper does not hi
 - **`q` (text search).** For a fresh search (`q` of 2+ characters), the API requires a proof-of-work header.
   The 0.1.0 element doesn't send one, so a `q` search surfaces as `@error` ("A proof-of-work solution is
   required for search…").
-- **Origin allowlist.** If your key has an allowlist (Settings → Embeds), the page origin must be on it. That
+- **Origin allowlist.** If your key has an allowlist (Settings → API & developers → Embed keys), the page origin must be on it. That
   covers both the requests and the checkout `returnUrl`, which is always the current page.
 
 ## Why `@crossly/embed` is a dependency
